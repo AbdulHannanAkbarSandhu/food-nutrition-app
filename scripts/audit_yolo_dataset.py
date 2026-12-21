@@ -37,12 +37,16 @@ def audit_dataset(root: Path) -> dict:
         for stem, label_path in labels.items():
             for line_number, line in enumerate(label_path.read_text().splitlines(), start=1):
                 fields = line.split()
-                valid = len(fields) == 5
+                valid = len(fields) >= 5
                 if valid:
                     try:
                         class_id = int(fields[0])
                         coords = [float(value) for value in fields[1:]]
-                        valid = class_id >= 0 and all(0 <= value <= 1 for value in coords)
+                        # YOLO detection labels have four coordinates; segmentation
+                        # labels have an even number of polygon coordinates (at least
+                        # three points). Both formats use normalized values.
+                        shape_valid = len(coords) == 4 or (len(coords) >= 6 and len(coords) % 2 == 0)
+                        valid = class_id >= 0 and shape_valid and all(0 <= value <= 1 for value in coords)
                     except ValueError:
                         valid = False
                 if not valid:

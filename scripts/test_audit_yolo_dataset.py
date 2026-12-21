@@ -25,6 +25,20 @@ class YoloAuditTests(unittest.TestCase):
         self.assertEqual(report["malformed_labels"], ["train/good.txt:2"])
         self.assertEqual(report["class_counts"], {"0": 1, "1": 1})
 
+    def test_accepts_segmentation_polygon_labels(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            image_dir = root / "train" / "images"
+            label_dir = root / "train" / "labels"
+            image_dir.mkdir(parents=True)
+            label_dir.mkdir(parents=True)
+            (image_dir / "polygon.jpg").write_bytes(b"image")
+            (label_dir / "polygon.txt").write_text("2 0.1 0.1 0.9 0.1 0.9 0.9 0.1 0.9\n")
+            report = audit_dataset(root)
+
+        self.assertFalse(report["malformed_labels"])
+        self.assertEqual(report["class_counts"], {"2": 1})
+
     def test_accepts_valid_empty_splits(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
