@@ -36,14 +36,13 @@ class YoloAuditTests(unittest.TestCase):
         self.assertEqual(report["total_images"], 0)
         self.assertFalse(report["malformed_labels"])
 
-    def test_training_validation_accepts_missing_split_directories(self):
+    def test_training_validation_rejects_missing_split_directories(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "train" / "images").mkdir(parents=True)
             (root / "train" / "labels").mkdir(parents=True)
-            report = validate_dataset(root)
-
-        self.assertEqual(report["total_images"], 0)
+            with self.assertRaises(ValueError):
+                validate_dataset(root)
 
 
 if __name__ == "__main__":

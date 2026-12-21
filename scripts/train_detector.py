@@ -14,6 +14,8 @@ def validate_dataset(root: Path) -> dict:
         for key in ("missing_labels", "orphan_labels", "malformed_labels")
         if (values := report[key])
     }
+    if report["total_images"] == 0:
+        problems["empty_dataset"] = ["no images found"]
     if problems:
         summary = ", ".join(f"{key}={len(values)}" for key, values in problems.items())
         raise ValueError(f"Dataset audit failed ({summary}); fix labels before training")
