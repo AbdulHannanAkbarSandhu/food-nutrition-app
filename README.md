@@ -211,6 +211,16 @@ The serverless API proxy validates `AZURE_BACKEND_URL` and requires HTTPS outsid
 
 Before detector training, run `python scripts/audit_yolo_dataset.py --root foodie --strict`. This checks image/label pairing, normalized YOLO coordinates, malformed annotations, and class counts.
 
+The reproducible training entry point runs the same validation before invoking Ultralytics:
+
+```bash
+pip install ultralytics==8.3.177
+python scripts/train_detector.py --audit-only
+python scripts/train_detector.py --model yolov8n.pt --epochs 100 --seed 42 --device 0
+```
+
+Training is intentionally not run in CI because it requires model downloads and GPU-capable compute. Keep generated `foodie/yolo_results/` artifacts outside Git and record the seed, data revision, model checksum, and validation metrics with each experiment.
+
 1. Fork the repository
 2. Create feature branch: `git checkout -b feature-name`
 3. Commit changes: `git commit -m 'Add feature'`
