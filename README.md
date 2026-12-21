@@ -205,7 +205,7 @@ vercel --prod
 
 ### Frontend validation
 
-Frontend pull requests run a clean `npm ci` install and production `npm run build` in Node 20. The workflow is scoped to `food-detection-frontend/**` so backend and dataset changes do not trigger an unnecessary frontend build.
+Frontend pull requests run a clean `npm ci` install and production `npm run build` in Node 20. The workflow is scoped to `food-detection-frontend/**` so backend and dataset changes do not trigger an unnecessary frontend build. Azure deployment remains limited to pushes on `main`, avoiding deployment-token failures during review.
 
 1. Fork the repository
 2. Create feature branch: `git checkout -b feature-name`
