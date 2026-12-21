@@ -1,16 +1,12 @@
+import { getBackendUrl } from './backend-url.js';
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
   try {
-    const backendUrl = process.env.AZURE_BACKEND_URL;
-    
-
-    if (!backendUrl) {
-      
-      return res.status(500).json({ error: 'Backend URL not configured' });
-    }
+    const backendUrl = getBackendUrl();
 
     // Get the raw body as buffer
     const chunks = [];
@@ -18,10 +14,6 @@ export default async function handler(req, res) {
       chunks.push(chunk);
     }
     const body = Buffer.concat(chunks);
-
-    
-    
-    
 
     const response = await fetch(`${backendUrl}/detect-food`, {
       method: 'POST',
@@ -33,13 +25,11 @@ export default async function handler(req, res) {
       duplex: 'half',
     });
 
-    
-
     const data = await response.json();
     res.status(response.status).json(data);
   } catch (error) {
     console.error('Detect food error:', error);
-    res.status(500).json({ error: 'Internal server error', details: error.message });
+    res.status(500).json({ error: 'Internal server error' });
   }
 }
 

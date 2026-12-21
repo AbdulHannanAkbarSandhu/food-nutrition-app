@@ -1,14 +1,12 @@
+import { getBackendUrl } from './backend-url.js';
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
   try {
-    const backendUrl = process.env.AZURE_BACKEND_URL;
-    
-    if (!backendUrl) {
-      return res.status(500).json({ error: 'Backend URL not configured' });
-    }
+    const backendUrl = getBackendUrl();
 
     const response = await fetch(`${backendUrl}/get-nutrition-data`, {
       method: 'POST',
