@@ -209,6 +209,8 @@ Frontend pull requests run a clean `npm ci` install and production `npm run buil
 
 The serverless API proxy validates `AZURE_BACKEND_URL` and requires HTTPS outside local development. Run its regression tests with `npm test`; production dependencies are checked with `npm audit --omit=dev`.
 
+Before detector training, run `python scripts/audit_yolo_dataset.py --root foodie --strict`. This checks image/label pairing, normalized YOLO coordinates, malformed annotations, and class counts.
+
 1. Fork the repository
 2. Create feature branch: `git checkout -b feature-name`
 3. Commit changes: `git commit -m 'Add feature'`
